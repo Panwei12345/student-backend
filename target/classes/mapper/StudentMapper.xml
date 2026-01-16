@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.StudentMapper">
+
+    <select id="selectAllCount" resultType="int">
+        SELECT COUNT(*) FROM student;
+    </select>
+    
+    <select id="selectAll" resultType="Student">
+        SELECT * FROM student
+        <where>
+        	<if test="name != null and name != ''">
+           		name = #{name}
+            </if>
+            <if test="gender != null and gender != ''">
+            	AND gender = #{gender}
+            </if>
+        </where>
+        ORDER BY student_no
+    </select>
+	
+	<insert id="insertStudent" parameterType="Student" useGeneratedKeys="true" keyProperty="id">
+    	INSERT INTO student (student_no, "name", gender, age)
+    	VALUES (#{studentNo}, #{name}, #{gender}, #{age})
+	</insert>
+	
+	<delete id="deleteStudent" parameterType="Long">
+    	DELETE FROM student
+    	WHERE id = #{id}
+	</delete>
+	
+	<update id="updateStudent" parameterType="Student">
+    UPDATE student
+    <trim prefix="SET">
+        student_no = #{studentNo},
+        name = #{name},
+        gender = #{gender},
+        age = #{age}
+    </trim>
+    WHERE id = #{id}
+	</update>
+	
+</mapper>
