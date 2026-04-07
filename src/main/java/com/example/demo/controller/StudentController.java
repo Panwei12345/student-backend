@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -15,10 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.Student;
 import com.example.demo.service.StudentService;
+import com.example.demo.util.JwtUtil;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin
 public class StudentController {
 
 	    private final StudentService studentService;
@@ -26,6 +27,21 @@ public class StudentController {
 	    public StudentController(StudentService studentService) {
 	        this.studentService = studentService;
 	    }
+	    
+//	    @PostMapping("/refresh")
+//	    public Map<String, String> refresh(@RequestBody Map<String, String> body) {
+//	        String refreshToken = body.get("refreshToken");
+//
+//	        try {
+//	            String username = JwtUtil.parseToken(refreshToken);
+//
+//	            String newAccessToken = JwtUtil.generateAccessToken(username);
+//
+//	            return Map.of("accessToken", newAccessToken);
+//	        } catch (Exception e) {
+//	            throw new RuntimeException("refresh token invalid");
+//	        }
+//	    }
 	    
 		@GetMapping("/students")
 	    public List<Student> getAllStudents(
